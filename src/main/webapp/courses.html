@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>可选课程 - 高校选课系统</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/courses.js" defer></script>
+</head>
+<body>
+    <main class="page-shell">
+        <section class="card" aria-labelledby="courses-title">
+            <header class="page-header">
+                <div>
+                    <h1 id="courses-title">可选课程列表</h1>
+                    <p class="subtitle">仅展示当前仍有剩余名额（remaining &gt; 0）的开放课程</p>
+                </div>
+                <div class="header-actions">
+                    <button id="refresh-btn" type="button" class="btn btn-secondary">刷新列表</button>
+                    <a href="./index.html" class="btn btn-secondary">返回登录页</a>
+                </div>
+            </header>
+
+            <div id="course-status" class="status-banner is-info" role="status" aria-live="polite">
+                正在加载可选课程...
+            </div>
+
+            <div id="table-region" tabindex="0" role="region" aria-labelledby="courses-caption" class="table-wrapper" hidden>
+                <table style="--label-2: '课程名称'; --label-3: '教师姓名'; --label-4: '学分'; --label-5: '课程容量'; --label-6: '剩余名额';">
+                    <caption id="courses-caption">当前可选课程</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">课程编号</th>
+                            <th scope="col">课程名称</th>
+                            <th scope="col">教师姓名</th>
+                            <th scope="col" class="num-col">学分</th>
+                            <th scope="col" class="num-col">课程容量</th>
+                            <th scope="col" class="num-col">剩余名额</th>
+                        </tr>
+                    </thead>
+                    <tbody id="courses-tbody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

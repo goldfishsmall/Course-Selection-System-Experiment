@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生登录 - 高校选课系统</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script src="./js/login.js" defer></script>
+</head>
+<body>
+    <main class="page-shell auth-shell">
+        <section class="card" aria-labelledby="login-title">
+            <header style="margin-block-end: 1.5rem;">
+                <h1 id="login-title">高校选课系统</h1>
+                <p class="subtitle">请使用实验学号和密码登录以查看可选课程</p>
+            </header>
+
+            <div id="form-status" class="status-banner" role="alert" aria-live="polite" hidden></div>
+
+            <form id="login-form" action="./api/login" method="post" aria-labelledby="login-title" novalidate>
+                <div class="field" id="student-id-field">
+                    <label for="studentId">学号 <span class="required-mark" aria-hidden="true">*</span></label>
+                    <span id="studentId-hint" class="hint">请输入完整学号（区分大小写）</span>
+                    <input
+                        type="text"
+                        id="studentId"
+                        name="studentId"
+                        required
+                        pattern=".*\S.*"
+                        autocomplete="username"
+                        autocorrect="off"
+                        autocapitalize="none"
+                        spellcheck="false"
+                        enterkeyhint="next"
+                        aria-describedby="studentId-hint"
+                        aria-invalid="false"
+                        data-error="studentId-error"
+                    >
+                    <div id="studentId-error" class="error-msg">
+                        <span role="img" aria-label="错误">!</span> 请输入非空学号。
+                    </div>
+                </div>
+
+                <div class="field" id="password-field">
+                    <label for="password">密码 <span class="required-mark" aria-hidden="true">*</span></label>
+                    <span id="password-hint" class="hint">请输入登录密码（区分大小写）</span>
+                    <div class="input-row">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            required
+                            pattern=".*\S.*"
+                            autocomplete="current-password"
+                            enterkeyhint="done"
+                            aria-describedby="password-hint"
+                            aria-invalid="false"
+                            data-error="password-error"
+                        >
+                        <button
+                            id="toggle-password"
+                            type="button"
+                            class="btn btn-secondary btn-toggle"
+                            aria-pressed="false"
+                            aria-label="显示密码"
+                        >显示</button>
+                    </div>
+                    <div id="password-error" class="error-msg">
+                        <span role="img" aria-label="错误">!</span> 请输入非空密码。
+                    </div>
+                </div>
+
+                <button id="submit-btn" type="submit" class="btn btn-primary">登录</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
